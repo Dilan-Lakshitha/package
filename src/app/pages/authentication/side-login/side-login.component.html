@@ -1,0 +1,55 @@
+<div class="login-wrapper">
+  <mat-card class="login-card">
+
+    <div class="login-header">
+      <div class="icon-circle">
+        <mat-icon>{{ roleIcon }}</mat-icon>
+      </div>
+
+      <h1>Travella</h1>
+      <p>Travel Management System</p>
+    </div>
+
+    <mat-button-toggle-group class="role-toggle" [value]="selectedRole" (change)="selectRole($event.value)">
+      <mat-button-toggle [value]="Role.Traveler">Traveler</mat-button-toggle>
+      <mat-button-toggle [value]="Role.Agency">Agency</mat-button-toggle>
+      <mat-button-toggle [value]="Role.Admin">Admin</mat-button-toggle>
+    </mat-button-toggle-group>
+
+
+    <form [formGroup]="loginForm" (ngSubmit)="login()">
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email" [placeholder]="emailPlaceholder" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Password</mat-label>
+        <input matInput type="password" formControlName="password" />
+      </mat-form-field>
+
+      <button mat-raised-button class="login-btn text-white" type="submit" [disabled]="loginForm.invalid">
+        Sign In as {{ roleLabel }}
+      </button>
+    </form>
+
+    <div class="m-t-16 f-s-14 f-w-500 text-primary text-decoration-none flex flex-column align-items-center">
+
+      <ng-container *ngIf="selectedRole === Role.Traveler">
+        <span>Don’t have an account?</span>
+        <div class="text-secondary f-w-500 f-s-14 p-2">
+          <a routerLink="/authentication/register">Create Guest Account</a>
+        </div>
+      </ng-container>
+
+      <ng-container *ngIf="selectedRole === Role.Agency">
+        <span>New agency?</span>
+        <div class="text-secondary  f-w-500 f-s-14">
+          <a routerLink="/register/agency">Apply as Agency</a>
+        </div>
+      </ng-container>
+
+    </div>
+  </mat-card>
+</div>

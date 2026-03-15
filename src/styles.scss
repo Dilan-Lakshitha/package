@@ -1,0 +1,17 @@
+/* stylelint-disable at-rule-no-unknown */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-body: Plus Jakarta Sans, sans-serif;
+  --info-color: #539bff;
+  --warning-color: #f8c076;
+  --success-color: #4bd08b;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+}
